@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="scara_robot">
+
+<link name="base_link">
+
+  <inertial>
+    <origin xyz="0 0 0.095" rpy="0 0 0"/>
+    <mass value="0.134303085940964"/>
+    <inertia
+      ixx="0.000411582998789912"
+      ixy="0"
+      ixz="1.64658695497318E-23"
+      iyy="0.000411582998789912"
+      iyz="1.46109390631481E-24"
+      izz="1.51090971683584E-05"/>
+  </inertial>
+
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/base_link.STL"/>
+    </geometry>
+  </visual>
+
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/base_link.STL"/>
+    </geometry>
+  </collision>
+
+</link>
+
+
+<link name="link1">
+
+  <inertial>
+    <origin xyz="0.06 0 0.175" rpy="0 0 0"/>
+    <mass value="0.196493361431346"/>
+    <inertia
+      ixx="5.9055239913345E-05"
+      ixy="0"
+      ixz="0"
+      iyy="0.000371931341066192"
+      iyz="0"
+      izz="0.000401512576764835"/>
+  </inertial>
+
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/2.STL"/>
+    </geometry>
+  </visual>
+
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/2.STL"/>
+    </geometry>
+  </collision>
+
+</link>
+
+
+<joint name="joint1" type="continuous">
+
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+
+  <parent link="base_link"/>
+  <child link="link1"/>
+
+  <axis xyz="0 0 1"/>
+
+</joint>
+
+
+<link name="link2">
+
+  <inertial>
+    <origin xyz="0.0523391889 0.0293361432 0.015" rpy="0 0 0"/>
+    <mass value="0.196493361431346"/>
+    <inertia
+      ixx="0.000133850818433554"
+      ixy="-0.000133444259616897"
+      ixz="0"
+      iyy="0.000297135762545983"
+      iyz="0"
+      izz="0.000401512576764835"/>
+  </inertial>
+
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/3.STL"/>
+    </geometry>
+  </visual>
+
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/3.STL"/>
+    </geometry>
+  </collision>
+
+</link>
+
+
+<joint name="joint2" type="continuous">
+
+  <origin xyz="0.12 0 0.19" rpy="0 0 0"/>
+
+  <parent link="link1"/>
+  <child link="link2"/>
+
+  <axis xyz="0 0 1"/>
+
+</joint>
+
+
+<link name="link3">
+
+  <inertial>
+    <origin xyz="0 0 -0.0255888806435034" rpy="0 0 0"/>
+    <mass value="0.11702432634622"/>
+    <inertia
+      ixx="0.000260456029690505"
+      ixy="0"
+      ixz="0"
+      iyy="0.000260456029690505"
+      iyz="0"
+      izz="1.53643515714626E-05"/>
+  </inertial>
+
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/4.STL"/>
+    </geometry>
+  </visual>
+
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://modeloo_robot/meshes/4.STL"/>
+    </geometry>
+  </collision>
+
+</link>
+
+
+<joint name="joint3" type="prismatic">
+
+  <origin xyz="0.10467837788441 0.0586722865029868 0" rpy="0 0 0"/>
+
+  <parent link="link2"/>
+  <child link="link3"/>
+
+  <axis xyz="0 0 1"/>
+
+  <limit
+    lower="0.0"
+    upper="0.12"
+    effort="100"
+    velocity="0.5"/>
+
+</joint>
+
+</robot>
